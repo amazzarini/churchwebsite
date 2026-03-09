@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Log Church — Pittsburgh, PA</title>
+  <meta name="description" content="The Log Church in Pittsburgh, PA — You Belong Here. Join us Saturday at 6PM or Sunday at 8:45AM, 9:45AM, or 11:00AM." />
+  <style>
+/* ============================================================
+   The Log Church — Global Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #2f323a;
+  --navy-light: #3d4149;
+  --orange: #e8701a;
+  --orange-hover: #cf5f0f;
+  --white:  #ffffff;
+  --off-white: #f8f7f4;
+  --light-gray: #ececec;
+  --text-muted: #888;
+  --text-dark: #1a1c21;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,.12);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,.18);
+  --transition: .25s ease;
+  --max-w: 1160px;
+  --font: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.65;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a  { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5,h6 { line-height: 1.2; font-weight: 700; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+h4 { font-size: 1.15rem; }
+p  { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+/* ── Container ── */
+.container {
+  width: 92%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+/* ── Section spacing ── */
+.section { padding: 80px 0; }
+.section--dark  { background: var(--navy); color: var(--white); }
+.section--gray  { background: var(--off-white); }
+.section--orange { background: var(--orange); color: var(--white); }
+
+.section-label {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--orange);
+  margin-bottom: .6rem;
+}
+.section--dark .section-label { color: #ffaa60; }
+.section--orange .section-label { color: rgba(255,255,255,.8); }
+
+.section-title { margin-bottom: 1rem; }
+.section-subtitle {
+  font-size: 1.05rem;
+  color: #555;
+  max-width: 620px;
+  margin-bottom: 2.5rem;
+}
+.section--dark  .section-subtitle { color: rgba(255,255,255,.7); }
+.section--orange .section-subtitle { color: rgba(255,255,255,.85); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .85rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: .95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary   { background: var(--orange); color: var(--white); }
+.btn--primary:hover { background: var(--orange-hover); }
+.btn--outline   { background: transparent; border-color: var(--white); color: var(--white); }
+.btn--outline:hover { background: var(--white); color: var(--navy); }
+.btn--outline-dark { background: transparent; border-color: var(--navy); color: var(--navy); }
+.btn--outline-dark:hover { background: var(--navy); color: var(--white); }
+.btn--dark { background: var(--navy); color: var(--white); }
+.btn--dark:hover { background: var(--navy-light); }
+.btn--sm { padding: .6rem 1.4rem; font-size: .88rem; }
+.btn--lg { padding: 1rem 2.4rem; font-size: 1.05rem; }
+
+/* ── Navigation ── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  transition: background var(--transition), box-shadow var(--transition);
+  padding: 0;
+}
+.nav.scrolled {
+  background: var(--navy);
+  box-shadow: 0 2px 20px rgba(0,0,0,.25);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding-inline: 5%;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.nav-logo .logo-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--orange);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: white;
+  letter-spacing: -.02em;
+  flex-shrink: 0;
+}
+.nav-logo .logo-text {
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+.nav-logo .logo-sub {
+  font-weight: 400;
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .75;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+.nav-links a {
+  color: rgba(255,255,255,.88);
+  font-size: .9rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.nav-links a:hover, .nav-links a.active { color: white; }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+/* Dropdown */
+.dropdown { position: relative; }
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  min-width: 180px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+  overflow: hidden;
+}
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.dropdown-menu a {
+  display: block;
+  padding: .75rem 1.2rem;
+  font-size: .88rem;
+  color: var(--navy) !important;
+  border-bottom: 1px solid var(--light-gray);
+  transition: background var(--transition), color var(--transition);
+}
+.dropdown-menu a:last-child { border-bottom: none; }
+.dropdown-menu a:hover { background: var(--off-white); color: var(--orange) !important; }
+.dropdown-menu a::after { display: none !important; }
+
+/* Mobile nav */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: var(--navy);
+  padding: 1.5rem 5% 2rem;
+  z-index: 999;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block;
+  color: rgba(255,255,255,.85);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: .75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.mobile-menu a:hover { color: var(--orange); }
+.mobile-menu .mobile-cta { margin-top: 1.2rem; display: flex; gap: .75rem; flex-wrap: wrap; }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(47,50,58,.88) 0%, rgba(47,50,58,.6) 60%, rgba(232,112,26,.25) 100%),
+              url('../images/hero-bg.jpg') center/cover no-repeat;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  max-width: 700px;
+  padding: 120px 0 80px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(232,112,26,.2);
+  border: 1px solid rgba(232,112,26,.4);
+  color: #ffaa60;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: .4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.2rem;
+}
+.hero-title {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,.3);
+}
+.hero-title .accent { color: var(--orange); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  opacity: .9;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  max-width: 520px;
+}
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  color: rgba(255,255,255,.6);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  z-index: 1;
+  animation: bounce 2s infinite;
+}
+.hero-scroll svg { width: 20px; height: 20px; }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── Service Times Bar ── */
+.service-bar {
+  background: var(--navy);
+  color: white;
+  padding: 0;
+}
+.service-bar-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,.1);
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+}
+.service-item:last-child { border-right: none; }
+.service-day {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: .3rem;
+}
+.service-time {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: .1rem;
+}
+.service-note {
+  font-size: .78rem;
+  opacity: .6;
+}
+
+/* ── Cards ── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background: var(--light-gray);
+}
+.card-body { padding: 1.5rem; }
+.card-tag {
+  display: inline-block;
+  background: rgba(232,112,26,.12);
+  color: var(--orange);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .25rem .75rem;
+  border-radius: 50px;
+  margin-bottom: .75rem;
+}
+.card-title { font-size: 1.15rem; margin-bottom: .5rem; }
+.card-text { font-size: .9rem; color: #666; }
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--orange);
+  font-size: .88rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  transition: gap var(--transition);
+}
+.card-link:hover { gap: .6rem; }
+
+/* ── Photo placeholder ── */
+.photo-placeholder {
+  background: linear-gradient(135deg, #dde0e8, #c8ccd6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.photo-placeholder svg { width: 40px; height: 40px; opacity: .4; margin-bottom: .5rem; }
+
+/* ── Grid helpers ── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+/* ── Testimonials ── */
+.testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+.testimonial-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 1rem; left: 1.5rem;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--orange);
+  opacity: .25;
+  font-family: Georgia, serif;
+}
+.testimonial-text {
+  font-size: .95rem;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dde0e8, #c8ccd6);
+  flex-shrink: 0;
+}
+.testimonial-name { font-weight: 600; font-size: .9rem; }
+.testimonial-since { font-size: .78rem; color: var(--text-muted); }
+
+/* ── CTA Banner ── */
+.cta-banner {
+  background: var(--orange);
+  padding: 80px 0;
+  text-align: center;
+  color: white;
+}
+.cta-banner h2 { margin-bottom: .75rem; }
+.cta-banner p  { opacity: .9; margin-bottom: 2rem; font-size: 1.1rem; }
+.cta-banner .btn--outline { border-color: white; }
+
+/* ── Footer ── */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.7);
+  padding: 64px 0 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.footer-brand .logo-text { color: white; font-weight: 700; font-size: 1.2rem; }
+.footer-brand p { font-size: .9rem; margin-top: .75rem; line-height: 1.7; }
+.footer-col h5 {
+  color: white;
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.footer-col a {
+  display: block;
+  font-size: .9rem;
+  color: rgba(255,255,255,.6);
+  margin-bottom: .55rem;
+  transition: color var(--transition);
+}
+.footer-col a:hover { color: var(--orange); }
+.footer-contact p {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  font-size: .88rem;
+  margin-bottom: .6rem;
+}
+.footer-contact svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; color: var(--orange); }
+.footer-bottom {
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .82rem;
+}
+.footer-bottom a { color: rgba(255,255,255,.6); }
+.footer-bottom a:hover { color: var(--orange); }
+.social-links {
+  display: flex;
+  gap: .75rem;
+}
+.social-link {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition);
+  color: rgba(255,255,255,.7);
+}
+.social-link:hover { background: var(--orange); color: white; }
+.social-link svg { width: 16px; height: 16px; }
+
+/* ── Page Header (inner pages) ── */
+.page-header {
+  background: linear-gradient(135deg, var(--navy) 60%, #3d4149 100%);
+  color: white;
+  padding: 140px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: white;
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.page-header--gray::after { background: var(--off-white); }
+.page-header-label {
+  display: inline-block;
+  color: var(--orange);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.page-header h1 { margin-bottom: .6rem; }
+.page-header p { opacity: .8; font-size: 1.1rem; max-width: 580px; }
+.page-header-deco {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 60px solid rgba(232,112,26,.08);
+  pointer-events: none;
+}
+
+/* ── What to Expect ── */
+.expect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.expect-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+.expect-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(232,112,26,.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--orange);
+}
+.expect-icon svg { width: 26px; height: 26px; }
+.expect-title { font-weight: 700; font-size: 1rem; margin-bottom: .3rem; }
+.expect-text  { font-size: .9rem; color: #666; }
+
+/* ── Team Cards ── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.team-card {
+  text-align: center;
+}
+.team-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius);
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+.team-name { font-size: 1.15rem; margin-bottom: .15rem; }
+.team-role { color: var(--orange); font-size: .88rem; font-weight: 600; margin-bottom: .75rem; }
+.team-bio  { font-size: .88rem; color: #666; }
+
+/* ── Ministry Cards ── */
+.ministry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.ministry-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.ministry-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.ministry-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+.ministry-body { padding: 1.5rem; }
+.ministry-tag {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: .4rem;
+}
+.ministry-title { font-size: 1.15rem; margin-bottom: .5rem; }
+.ministry-text { font-size: .9rem; color: #666; }
+
+/* ── Beliefs ── */
+.belief-item {
+  border-left: 4px solid var(--orange);
+  padding: 1.5rem 2rem;
+  background: white;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.2rem;
+}
+.belief-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .4rem; }
+.belief-text  { font-size: .92rem; color: #555; }
+
+/* ── Give page ── */
+.give-option {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: transform var(--transition);
+}
+.give-option:hover { transform: translateY(-4px); }
+.give-icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(232,112,26,.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  color: var(--orange);
+}
+.give-icon svg { width: 36px; height: 36px; }
+
+/* ── Campaign progress ── */
+.progress-wrap { background: var(--light-gray); border-radius: 50px; height: 14px; margin: 1rem 0; overflow: hidden; }
+.progress-bar  { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--orange), #f5a05a); transition: width 1.5s ease; }
+
+/* ── Life Groups ── */
+.step-list { counter-reset: steps; }
+.step-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  counter-increment: steps;
+}
+.step-num {
+  width: 52px;
+  height: 52px;
+  background: var(--orange);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+/* ── Event cards ── */
+.event-list { display: flex; flex-direction: column; gap: 1.2rem; }
+.event-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+.event-card:hover { transform: translateY(-2px); }
+.event-date {
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  padding: 1.2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 90px;
+  flex-shrink: 0;
+}
+.event-month { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.event-day   { font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.event-body  { padding: 1.2rem 1.5rem; flex: 1; }
+.event-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .2rem; }
+.event-meta  { font-size: .82rem; color: var(--text-muted); margin-bottom: .4rem; }
+.event-desc  { font-size: .88rem; color: #666; }
+
+/* ── Sermons ── */
+.sermon-embed {
+  background: var(--navy);
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  color: white;
+}
+.sermon-embed svg { width: 56px; height: 56px; color: var(--orange); }
+.sermon-list-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+  transition: transform var(--transition);
+}
+.sermon-list-item:hover { transform: translateX(4px); }
+.sermon-thumb {
+  width: 100px;
+  height: 68px;
+  border-radius: 6px;
+  background: var(--navy);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+}
+.sermon-thumb svg { width: 28px; height: 28px; }
+.sermon-info { flex: 1; }
+.sermon-title { font-weight: 700; font-size: .98rem; margin-bottom: .15rem; }
+.sermon-series { font-size: .8rem; color: var(--orange); font-weight: 600; margin-bottom: .15rem; }
+.sermon-meta  { font-size: .78rem; color: var(--text-muted); }
+
+/* ── Story timeline ── */
+.timeline { position: relative; padding-left: 3rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--orange), rgba(232,112,26,.1));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -2.4rem;
+  top: .3rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--orange);
+}
+.timeline-year {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  padding: .2rem .7rem;
+  border-radius: 50px;
+  margin-bottom: .5rem;
+}
+.timeline-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .3rem; }
+.timeline-text  { font-size: .9rem; color: #555; }
+
+/* ── Connect Card ── */
+.connect-form {
+  background: white;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+  color: #444;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: .75rem 1rem;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: var(--font);
+  font-size: .9rem;
+  color: var(--text-dark);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background: #fafafa;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(232,112,26,.12);
+  background: white;
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ── Accordion ── */
+.accordion-item {
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: .75rem;
+}
+.accordion-btn {
+  width: 100%;
+  background: white;
+  border: none;
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-dark);
+  transition: background var(--transition);
+}
+.accordion-btn:hover { background: var(--off-white); }
+.accordion-btn.active { background: var(--navy); color: white; }
+.accordion-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(232,112,26,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+.accordion-btn.active .accordion-icon { transform: rotate(45deg); background: rgba(255,255,255,.2); }
+.accordion-body {
+  display: none;
+  padding: 1.2rem 1.5rem;
+  font-size: .92rem;
+  color: #555;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+.accordion-body.open { display: block; }
+
+/* ── Banner strip ── */
+.banner-strip {
+  background: var(--orange);
+  color: white;
+  text-align: center;
+  padding: .7rem 1rem;
+  font-size: .88rem;
+  font-weight: 500;
+}
+.banner-strip a { color: white; font-weight: 700; text-decoration: underline; }
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Utilities ── */
+.text-center { text-align: center; }
+.text-orange { color: var(--orange); }
+.mt-1 { margin-top: .5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mt-6 { margin-top: 3rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mb-6 { margin-bottom: 3rem; }
+.flex-center { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.flex-wrap { flex-wrap: wrap; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 56px 0; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  .grid-2, .grid-3, .ministry-grid, .testimonial-grid, .expect-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .page-header { padding: 110px 0 70px; }
+  .page-header-deco { display: none; }
+  .hero-title { font-size: clamp(2.4rem, 9vw, 3.5rem); }
+  .service-bar-inner { flex-direction: column; }
+  .service-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .service-item:last-child { border-bottom: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .event-card { flex-direction: column; }
+  .event-date { flex-direction: row; gap: .5rem; min-width: unset; justify-content: flex-start; padding: .75rem 1.2rem; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .give-option { padding: 1.8rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2.2rem; }
+  .team-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; }
+  .btn { text-align: center; justify-content: center; }
+}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ── Announcement Banner ── -->
+<div class="banner-strip">
+  Join us this weekend! Saturday 6PM &nbsp;|&nbsp; Sunday 8:45 &bull; 9:45 &bull; 11:00AM &nbsp;&mdash;&nbsp;
+  <a href="visit.html">Plan Your Visit &rarr;</a>
+</div>
+
+<!-- ── Navigation ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="The Log Church home">
+      <div class="logo-mark">TLC</div>
+      <div class="logo-text">
+        The Log Church
+        <span class="logo-sub">Pittsburgh, PA</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="story.html">About ▾</a>
+        <div class="dropdown-menu">
+          <a href="story.html">Our Story</a>
+          <a href="team.html">Our Team</a>
+          <a href="beliefs.html">What We Believe</a>
+        </div>
+      </li>
+      <li><a href="sermons.html">Sermons</a></li>
+      <li class="dropdown">
+        <a href="ministries.html">Connect ▾</a>
+        <div class="dropdown-menu">
+          <a href="ministries.html">Ministries</a>
+          <a href="lifegroups.html">Life Groups</a>
+          <a href="events.html">Events</a>
+        </div>
+      </li>
+      <li><a href="give.html">Give</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="visit.html" class="btn btn--outline btn--sm">I'm New</a>
+      <a href="give.html" class="btn btn--primary btn--sm">Give</a>
+    </div>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="story.html">Our Story</a>
+  <a href="team.html">Our Team</a>
+  <a href="beliefs.html">What We Believe</a>
+  <a href="sermons.html">Sermons</a>
+  <a href="ministries.html">Ministries</a>
+  <a href="lifegroups.html">Life Groups</a>
+  <a href="events.html">Events</a>
+  <a href="give.html">Give</a>
+  <div class="mobile-cta">
+    <a href="visit.html" class="btn btn--primary">Plan Your Visit</a>
+    <a href="give.html" class="btn btn--outline">Give Online</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="The Log Church building in Pittsburgh"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        Pittsburgh, PA &nbsp;&bull;&nbsp; Est. 1983
+      </div>
+      <h1 class="hero-title">You <span class="accent">Belong</span><br>Here.</h1>
+      <p class="hero-sub">A church for real people — wherever you're at. Discover authentic community, life-changing teaching, and a place to call home.</p>
+      <div class="hero-buttons">
+        <a href="visit.html" class="btn btn--primary btn--lg">Plan Your Visit</a>
+        <a href="sermons.html" class="btn btn--outline btn--lg">Watch a Sermon</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     SERVICE TIMES
+════════════════════════════════════════════ -->
+<section class="service-bar" aria-label="Service times">
+  <div class="service-bar-inner">
+    <div class="service-item">
+      <span class="service-day">Saturday</span>
+      <span class="service-time">6:00 PM</span>
+      <span class="service-note">Evening Worship</span>
+    </div>
+    <div class="service-item">
+      <span class="service-day">Sunday</span>
+      <span class="service-time">8:45 AM</span>
+      <span class="service-note">Early Service</span>
+    </div>
+    <div class="service-item">
+      <span class="service-day">Sunday</span>
+      <span class="service-time">9:45 AM</span>
+      <span class="service-note">Mid-Morning</span>
+    </div>
+    <div class="service-item">
+      <span class="service-day">Sunday</span>
+      <span class="service-time">11:00 AM</span>
+      <span class="service-note">Late Service</span>
+    </div>
+    <div class="service-item">
+      <span class="service-day">Location</span>
+      <span class="service-time" style="font-size:.95rem;">1540 Roseberry St</span>
+      <span class="service-note">Pittsburgh, PA 15216</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     WHO WE ARE
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:4rem;">
+      <div class="reveal">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">A Church Built on<br>Real Relationships</h2>
+        <p class="section-subtitle" style="max-width:100%;">
+          For over 40 years, The Log Church has been a place where people discover belonging, grow in faith,
+          and find purpose together. We're a community of imperfect people following a perfect God —
+          come as you are, and let's grow together.
+        </p>
+        <p style="color:#555; margin-bottom:1.8rem;">
+          We believe the church is at its best when it's close-knit and genuine. Whether you're exploring
+          faith for the first time or have walked with Jesus for decades, there's a seat at the table for you.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="story.html" class="btn btn--dark">Read Our Story</a>
+          <a href="visit.html" class="btn btn--outline-dark">Plan a Visit</a>
+        </div>
+      </div>
+      <div class="reveal" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div class="photo-placeholder" style="aspect-ratio:1; border-radius:12px; flex-direction:column;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Community
+        </div>
+        <div class="photo-placeholder" style="aspect-ratio:1; border-radius:12px; margin-top:1.5rem; flex-direction:column;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Worship
+        </div>
+        <div class="photo-placeholder" style="aspect-ratio:1; border-radius:12px; margin-top:-1.5rem; flex-direction:column;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Kids
+        </div>
+        <div class="photo-placeholder" style="aspect-ratio:1; border-radius:12px; flex-direction:column;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Outreach
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     STATS
+════════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="container text-center">
+    <div class="grid-4">
+      <div class="reveal">
+        <div style="font-size:3rem; font-weight:900; color:var(--orange);"><span data-count="40">40</span>+</div>
+        <div style="font-weight:600; font-size:1rem;">Years of Ministry</div>
+        <div style="opacity:.6; font-size:.85rem; margin-top:.3rem;">Serving Pittsburgh since 1983</div>
+      </div>
+      <div class="reveal">
+        <div style="font-size:3rem; font-weight:900; color:var(--orange);"><span data-count="4">4</span></div>
+        <div style="font-weight:600; font-size:1rem;">Weekend Services</div>
+        <div style="opacity:.6; font-size:.85rem; margin-top:.3rem;">Sat 6PM &amp; Sun 8:45/9:45/11AM</div>
+      </div>
+      <div class="reveal">
+        <div style="font-size:3rem; font-weight:900; color:var(--orange);"><span data-count="7">7</span>+</div>
+        <div style="font-weight:600; font-size:1rem;">Ministries</div>
+        <div style="opacity:.6; font-size:.85rem; margin-top:.3rem;">For every age &amp; stage</div>
+      </div>
+      <div class="reveal">
+        <div style="font-size:3rem; font-weight:900; color:var(--orange);"><span data-count="100">100</span>+</div>
+        <div style="font-weight:600; font-size:1rem;">Life Groups</div>
+        <div style="opacity:.6; font-size:.85rem; margin-top:.3rem;">In homes across Pittsburgh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     MINISTRIES OVERVIEW
+════════════════════════════════════════════ -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="text-center mb-6 reveal">
+      <span class="section-label">Get Involved</span>
+      <h2 class="section-title">Something for Everyone</h2>
+      <p class="section-subtitle" style="margin-inline:auto;">From kids to adults, there's a ministry designed just for where you are in life.</p>
+    </div>
+
+    <div class="ministry-grid">
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#fff3e8,#ffe0c0);">&#128118;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Kids</div>
+          <h3 class="ministry-title">Kingdom Kids</h3>
+          <p class="ministry-text">A safe, fun, and faith-building environment for children birth through 5th grade. Your kids will love it.</p>
+          <a href="ministries.html#kids" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#e8f0ff,#c0d4ff);">&#128293;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Youth</div>
+          <h3 class="ministry-title">The Refinery</h3>
+          <p class="ministry-text">Middle &amp; high school students discovering identity, purpose, and community in a real, raw, relevant way.</p>
+          <a href="ministries.html#youth" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#e8ffe8,#c0f0c0);">&#128640;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Young Adults</div>
+          <h3 class="ministry-title">Launch</h3>
+          <p class="ministry-text">College age through 30s — building friendships, navigating life's big questions, and launching into purpose.</p>
+          <a href="ministries.html#youngadults" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082);">&#128736;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Men</div>
+          <h3 class="ministry-title">Romans XII</h3>
+          <p class="ministry-text">Men living sacrificially, thinking clearly, and acting with integrity — iron sharpening iron.</p>
+          <a href="ministries.html#men" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);">&#128144;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Women</div>
+          <h3 class="ministry-title">Women's Ministry</h3>
+          <p class="ministry-text">Women gathering to grow in faith, build authentic friendships, and support one another through every season.</p>
+          <a href="ministries.html#women" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ministry-card reveal">
+        <div class="ministry-img" style="background:linear-gradient(135deg,#e8f4f8,#b3dce8);">&#128101;</div>
+        <div class="ministry-body">
+          <div class="ministry-tag">Community</div>
+          <h3 class="ministry-title">Life Groups</h3>
+          <p class="ministry-text">Small groups meeting in homes all across Pittsburgh — where real connection and life change happen.</p>
+          <a href="lifegroups.html" class="card-link">Learn more
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-6 reveal">
+      <span class="section-label">Stories</span>
+      <h2 class="section-title">Changed Lives</h2>
+      <p class="section-subtitle" style="margin-inline:auto;">Real people. Real transformation. Hear what God is doing at The Log Church.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">
+          "We walked in not knowing anyone and within a few weeks felt like we'd known this community our whole lives.
+          The Log Church truly is a place where you belong."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar photo-placeholder"></div>
+          <div>
+            <div class="testimonial-name">Sarah &amp; Marcus T.</div>
+            <div class="testimonial-since">Members since 2019</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">
+          "I came in skeptical of church but the authenticity of the people here — and the teaching — changed
+          everything for me. My faith is real now, not just religion."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar photo-placeholder"></div>
+          <div>
+            <div class="testimonial-name">Derek W.</div>
+            <div class="testimonial-since">Member since 2021</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">
+          "My kids absolutely love Kingdom Kids — they're excited every single Sunday. And my husband and I
+          finally found a Life Group that feels like family."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar photo-placeholder"></div>
+          <div>
+            <div class="testimonial-name">Jennifer L.</div>
+            <div class="testimonial-since">Member since 2020</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     PLAN YOUR VISIT CTA
+════════════════════════════════════════════ -->
+<section class="cta-banner" id="visit-cta">
+  <div class="container reveal">
+    <span class="section-label" style="color:rgba(255,255,255,.8);">Ready to take a step?</span>
+    <h2>Your First Visit is on Us</h2>
+    <p>No pressure. No expectations. Just come experience community for yourself.</p>
+    <div class="flex-center flex-wrap">
+      <a href="visit.html" class="btn btn--dark btn--lg">Plan Your Visit</a>
+      <a href="sermons.html" class="btn btn--outline btn--lg">Watch Online First</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     LATEST SERMON PREVIEW
+════════════════════════════════════════════ -->
+<section class="section section--gray">
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:4rem;">
+      <div class="sermon-embed reveal" style="border-radius:12px; overflow:hidden; aspect-ratio:16/9; background:var(--navy); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:1rem; color:white; text-align:center; padding:2rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64" style="color:var(--orange);">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+        </svg>
+        <div>
+          <div style="font-weight:700; font-size:1.1rem; margin-bottom:.3rem;">Watch Live or On Demand</div>
+          <div style="opacity:.6; font-size:.85rem;">New messages every weekend</div>
+        </div>
+        <a href="sermons.html" class="btn btn--primary" style="margin-top:.5rem;">Watch Now</a>
+      </div>
+
+      <div class="reveal">
+        <span class="section-label">Latest Message</span>
+        <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">Catch Up On Our Most Recent Series</h2>
+        <p style="color:#555; margin-bottom:1.5rem;">
+          Whether you missed a weekend or want to go deeper, our full sermon library is available anytime.
+          New messages are posted each week.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:.75rem; margin-bottom:2rem;">
+          <div class="sermon-list-item">
+            <div class="sermon-thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="sermon-info">
+              <div class="sermon-title">Placeholder Sermon Title</div>
+              <div class="sermon-series">Current Series Name</div>
+              <div class="sermon-meta">Pastor Mike Gestrich &bull; This Week</div>
+            </div>
+          </div>
+          <div class="sermon-list-item">
+            <div class="sermon-thumb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="sermon-info">
+              <div class="sermon-title">Placeholder Sermon Title</div>
+              <div class="sermon-series">Current Series Name</div>
+              <div class="sermon-meta">Pastor Mike Gestrich &bull; Last Week</div>
+            </div>
+          </div>
+        </div>
+        <a href="sermons.html" class="btn btn--primary">Full Sermon Library</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:1rem;">
+          <div class="logo-mark">TLC</div>
+          <div class="logo-text">The Log Church
+            <span class="logo-sub">Pittsburgh, PA</span>
+          </div>
+        </div>
+        <p>A community of real people following a real God. You Belong Here.</p>
+        <div class="social-links" style="margin-top:1.2rem;">
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>About</h5>
+        <a href="story.html">Our Story</a>
+        <a href="team.html">Our Team</a>
+        <a href="beliefs.html">What We Believe</a>
+        <a href="visit.html">Plan Your Visit</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="ministries.html">Ministries</a>
+        <a href="lifegroups.html">Life Groups</a>
+        <a href="events.html">Events</a>
+        <a href="sermons.html">Sermons</a>
+        <a href="give.html">Give</a>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h5>Contact Us</h5>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          1540 Roseberry Street<br>Pittsburgh, PA 15216
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.5 10.78 19.79 19.79 0 011.48 2.2 2 2 0 013.46 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 7.91a16 16 0 006.16 6.16l.8-.8a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:4123444426">(412) 344-4426</a>
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@logchurchpa.org">info@logchurchpa.org</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2024 The Log Church &mdash; Pittsburgh, PA. All rights reserved.</span>
+      <div style="display:flex; gap:1.5rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
